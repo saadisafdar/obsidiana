@@ -1,0 +1,96 @@
+﻿/* ============================================================
+   OBSIDIANA — THEME SYSTEM
+   Dark (default) + Light mode via data-theme attribute
+   ============================================================ */
+
+/* ── DARK MODE (default — baked into :root in variables.css) ─ */
+
+/* ── LIGHT MODE OVERRIDES ──────────────────────────────────── */
+[data-theme="light"] {
+  --bg-primary:           #F4F1EC;
+  --bg-secondary:         #FFFFFF;
+  --bg-tertiary:          #E8E4DB;
+  --text-primary:         #0A0A0A;
+  --text-secondary:       rgba(10, 10, 10, 0.7);
+  --text-muted:           rgba(10, 10, 10, 0.4);
+  --color-charcoal:       #FFFFFF;
+  --color-charcoal-mid:   #F0EDE6;
+  --color-border:         rgba(198, 155, 60, 0.2);
+  --color-glass-bg:       rgba(255, 255, 255, 0.7);
+  --color-glass-border:   rgba(198, 155, 60, 0.25);
+  --shadow-md:            0 4px 20px rgba(0, 0, 0, 0.12);
+  --shadow-lg:            0 8px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ── GLOBAL THEME TRANSITION ───────────────────────────────── */
+body,
+body * {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--ease-out-expo);
+}
+
+/* Exception: animations that should not inherit theme transition */
+[data-no-theme-transition],
+canvas,
+.cursor-dot,
+.cursor-ring {
+  transition: none !important;
+}
+
+/* ── THEME TOGGLE BUTTON ───────────────────────────────────── */
+.theme-toggle {
+  position: fixed;
+  top: calc(var(--nav-height) / 2);
+  right: var(--space-4);
+  transform: translateY(-50%);
+  z-index: var(--z-dropdown);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--surface-glass);
+  border: 1px solid var(--surface-glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
+  font-size: 1.1rem;
+  cursor: none;
+  transition: background var(--duration-base) var(--ease-out-expo),
+              box-shadow var(--duration-base) var(--ease-out-expo),
+              transform var(--duration-base) var(--ease-bounce);
+}
+
+.theme-toggle:hover {
+  background: rgba(198, 155, 60, 0.15);
+  box-shadow: var(--glow-gold);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.theme-toggle__icon {
+  pointer-events: none;
+  transition: transform var(--duration-slow) var(--ease-bounce),
+              opacity var(--duration-base) var(--ease-out-expo);
+}
+
+.theme-toggle__icon--sun  { display: none; }
+.theme-toggle__icon--moon { display: block; }
+
+[data-theme="light"] .theme-toggle__icon--sun  { display: block; }
+[data-theme="light"] .theme-toggle__icon--moon { display: none; }
+
+/* ── THEME PARTICLE CANVAS ─────────────────────────────────── */
+#theme-particle-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-overlay);
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+#theme-particle-canvas.active {
+  opacity: 1;
+}

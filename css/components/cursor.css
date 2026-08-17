@@ -1,0 +1,95 @@
+﻿/* ============================================================
+   OBSIDIANA — CUSTOM CURSOR
+   Gold dot + expanding ring, Canvas trail
+   ============================================================ */
+
+/* Hide default cursor everywhere */
+*, *::before, *::after {
+  cursor: none !important;
+}
+
+/* ── CURSOR ELEMENTS ───────────────────────────────────────── */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-gold);
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-50%, -50%) translateZ(0);
+  will-change: transform;
+  transition: width var(--duration-base) var(--ease-bounce),
+              height var(--duration-base) var(--ease-bounce),
+              background var(--duration-base) var(--ease-out-expo);
+  box-shadow: 0 0 8px rgba(198, 155, 60, 0.6);
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid rgba(198, 155, 60, 0.6);
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-50%, -50%) translateZ(0);
+  will-change: transform;
+  transition: width var(--duration-base) var(--ease-bounce),
+              height var(--duration-base) var(--ease-bounce),
+              border-color var(--duration-base) var(--ease-out-expo),
+              opacity var(--duration-base) var(--ease-out-expo);
+}
+
+/* ── CURSOR CANVAS (trail) ─────────────────────────────────── */
+#cursor-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-cursor) - 1);
+  will-change: transform;
+}
+
+/* ── CURSOR STATES ─────────────────────────────────────────── */
+/* Hover over links/buttons */
+body.cursor--hover .cursor-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--color-gold-light);
+  box-shadow: 0 0 16px rgba(198, 155, 60, 0.8);
+}
+
+body.cursor--hover .cursor-ring {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(198, 155, 60, 0.8);
+}
+
+/* Click state */
+body.cursor--click .cursor-dot {
+  transform: translate(-50%, -50%) scale(0.6) translateZ(0);
+  background: var(--color-gold-light);
+}
+
+body.cursor--click .cursor-ring {
+  transform: translate(-50%, -50%) scale(1.5) translateZ(0);
+  opacity: 0;
+}
+
+/* Hidden (off-screen) */
+body.cursor--hidden .cursor-dot,
+body.cursor--hidden .cursor-ring {
+  opacity: 0;
+}
+
+/* Drag state */
+body.cursor--drag .cursor-ring {
+  width: 64px;
+  height: 64px;
+  border-style: dashed;
+  animation: slowRotate 3s linear infinite;
+}

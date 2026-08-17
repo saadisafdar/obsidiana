@@ -1,0 +1,131 @@
+﻿/* ============================================================
+   OBSIDIANA — CSS CUSTOM PROPERTIES
+   Design System Tokens: Colors, Spacing, Typography, Motion
+   ============================================================ */
+
+:root {
+
+  /* ── CORE BRAND COLORS ─────────────────────────────────── */
+  --color-obsidian:       #0A0A0A;
+  --color-navy:           #0F2C59;
+  --color-gold:           #C69B3C;
+  --color-gold-light:     #E8C56A;
+  --color-gold-dark:      #9A7520;
+  --color-gold-glow:      rgba(198, 155, 60, 0.25);
+  --color-white:          #FFFFFF;
+  --color-charcoal:       #1E1E1E;
+  --color-charcoal-mid:   #2A2A2A;
+  --color-muted:          #5A5A5A;
+  --color-border:         rgba(198, 155, 60, 0.15);
+  --color-glass-bg:       rgba(30, 30, 30, 0.7);
+  --color-glass-border:   rgba(198, 155, 60, 0.2);
+
+  /* ── SEMANTIC TOKENS (dark mode defaults) ──────────────── */
+  --bg-primary:           var(--color-obsidian);
+  --bg-secondary:         var(--color-charcoal);
+  --bg-tertiary:          var(--color-charcoal-mid);
+  --text-primary:         var(--color-white);
+  --text-secondary:       rgba(255, 255, 255, 0.65);
+  --text-muted:           rgba(255, 255, 255, 0.35);
+  --accent-primary:       var(--color-gold);
+  --accent-gradient:      linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 50%, var(--color-gold-dark) 100%);
+  --accent-gradient-shine: linear-gradient(105deg, var(--color-gold-dark) 0%, var(--color-gold-light) 40%, var(--color-gold) 60%, var(--color-gold-dark) 100%);
+  --border-subtle:        var(--color-border);
+  --surface-glass:        var(--color-glass-bg);
+  --surface-glass-border: var(--color-glass-border);
+
+  /* ── SPACING SCALE (8px base unit) ─────────────────────── */
+  --space-1:  0.5rem;
+  --space-2:  1rem;
+  --space-3:  1.5rem;
+  --space-4:  2rem;
+  --space-5:  2.5rem;
+  --space-6:  3rem;
+  --space-8:  4rem;
+  --space-10: 5rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+  --space-20: 10rem;
+
+  /* ── TYPOGRAPHY SCALE ──────────────────────────────────── */
+  --font-heading:   'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-body:      'Lora', Georgia, serif;
+
+  --text-xs:    clamp(0.65rem, 1.2vw, 0.75rem);
+  --text-sm:    clamp(0.8rem, 1.5vw, 0.875rem);
+  --text-base:  clamp(0.9rem, 1.8vw, 1rem);
+  --text-md:    clamp(1rem, 2vw, 1.125rem);
+  --text-lg:    clamp(1.1rem, 2.5vw, 1.25rem);
+  --text-xl:    clamp(1.25rem, 3vw, 1.5rem);
+  --text-2xl:   clamp(1.5rem, 4vw, 2rem);
+  --text-3xl:   clamp(2rem, 5vw, 2.75rem);
+  --text-4xl:   clamp(2.5rem, 6vw, 3.5rem);
+  --text-5xl:   clamp(3rem, 7vw, 4.5rem);
+  --text-6xl:   clamp(3.5rem, 9vw, 6rem);
+  --text-hero:  clamp(4rem, 12vw, 8rem);
+
+  --weight-regular:    400;
+  --weight-medium:     500;
+  --weight-semibold:   600;
+  --weight-bold:       700;
+
+  --leading-tight:   1.1;
+  --leading-snug:    1.3;
+  --leading-normal:  1.6;
+  --leading-relaxed: 1.8;
+
+  --tracking-tight:  -0.04em;
+  --tracking-normal: -0.01em;
+  --tracking-wide:   0.08em;
+  --tracking-wider:  0.15em;
+  --tracking-widest: 0.25em;
+
+  /* ── BORDER RADIUS ─────────────────────────────────────── */
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* ── SHADOWS & GLOWS ───────────────────────────────────── */
+  --shadow-sm:   0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md:   0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-lg:   0 8px 40px rgba(0, 0, 0, 0.6);
+  --shadow-xl:   0 16px 60px rgba(0, 0, 0, 0.7);
+  --glow-gold:   0 0 20px rgba(198, 155, 60, 0.25), 0 0 40px rgba(198, 155, 60, 0.1);
+  --glow-gold-intense: 0 0 30px rgba(198, 155, 60, 0.4), 0 0 60px rgba(198, 155, 60, 0.15);
+  --glow-navy:   0 0 30px rgba(15, 44, 89, 0.6);
+
+  /* ── GLASSMORPHISM ─────────────────────────────────────── */
+  --glass-blur:       blur(12px);
+  --glass-saturation: saturate(1.5);
+
+  /* ── MOTION / EASING ───────────────────────────────────── */
+  --ease-out-expo:    cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-quart:   cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-bounce:      cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring:      cubic-bezier(0.43, 0.195, 0.02, 1.17);
+
+  --duration-fast:   150ms;
+  --duration-base:   300ms;
+  --duration-slow:   600ms;
+  --duration-slower: 900ms;
+  --duration-epic:   1200ms;
+
+  /* ── Z-INDEX STACK ─────────────────────────────────────── */
+  --z-below:    -1;
+  --z-base:      0;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-modal:    200;
+  --z-overlay:  300;
+  --z-cursor:   9999;
+
+  /* ── LAYOUT ────────────────────────────────────────────── */
+  --container-max: 1440px;
+  --container-pad: clamp(1.5rem, 5vw, 4rem);
+  --grid-cols:     12;
+  --grid-gap:      clamp(1rem, 2vw, 2rem);
+  --nav-height:    80px;
+}

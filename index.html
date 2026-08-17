@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Obsidiana — Ultra-luxury furniture for those who demand the exceptional. Bespoke pieces where obsidian darkness meets brushed gold craftsmanship.">
+  <meta name="theme-color" content="#0A0A0A">
+  <title>Obsidiana | Ultra-Luxury Furniture</title>
+  <meta property="og:title" content="Obsidiana | Ultra-Luxury Furniture">
+  <meta property="og:description" content="Where darkness meets gold. Bespoke luxury furniture.">
+  <meta property="og:type" content="website">
+  <!-- SVG Favicon using Unicode O symbol -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230A0A0A%22/><text y=%22.85em%22 font-size=%2278%22 text-anchor=%22middle%22 x=%2250%22 fill=%22%23C69B3C%22>&#x1D422;</text></svg>" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/modal.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/page.css">
+  <style>
+    /* ── 3D METALLIC GOLD ARROW CURSOR ── */
+    *, *::before, *::after {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF885'/%3E%3Cstop offset='35%25' stop-color='%23FCD535'/%3E%3Cstop offset='70%25' stop-color='%23D49B0E'/%3E%3Cstop offset='100%25' stop-color='%23916503'/%3E%3C/linearGradient%3E%3ClinearGradient id='lb' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='60%25' stop-color='%23FFF275'/%3E%3Cstop offset='100%25' stop-color='%23D49B0E'/%3E%3C/linearGradient%3E%3ClinearGradient id='rb' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23916503'/%3E%3Cstop offset='100%25' stop-color='%234A3100'/%3E%3C/linearGradient%3E%3ClinearGradient id='sl' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF275'/%3E%3Cstop offset='100%25' stop-color='%23D49B0E'/%3E%3C/linearGradient%3E%3ClinearGradient id='sr' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23785002'/%3E%3Cstop offset='100%25' stop-color='%233D2600'/%3E%3C/linearGradient%3E%3Cfilter id='cs'%3E%3CfeDropShadow dx='1' dy='1.5' stdDeviation='0.8' flood-color='%23000' flood-opacity='0.6'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23cs)'%3E%3Cpath d='M1 1 L1 25.5 L7.5 19 L13 30.5 L17.5 28.5 L12 17 L21 17 Z' fill='%23241700' stroke='%231A1000' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M2 2 L2 24 L7.5 18.5 L12.5 29 L16.5 27 L11.5 16.5 L19.5 16.5 Z' fill='url(%23bg)'/%3E%3Cpolygon points='2,2 2,23.5 5,18 5,5' fill='url(%23lb)'/%3E%3Cpolygon points='2,2 19.5,16.5 11.5,16.5 7.5,18.5' fill='url(%23rb)' opacity='0.75'/%3E%3Cpolygon points='7.5,18.5 12.5,29 14,28.2 9.5,17.8' fill='url(%23sl)'/%3E%3Cpolygon points='9.5,17.8 14,28.2 16.5,27 11.5,16.5' fill='url(%23sr)'/%3E%3Cpolygon points='2,2 7,16 6,17 2,5' fill='%23FFF' opacity='0.65'/%3E%3C/g%3E%3C/svg%3E") 1 1, auto !important;
+    }
+    a, button, [role=button], [data-magnetic], label, select, input, textarea, .filter-tag, .moodboard-sidebar-item {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='bg2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFFDD0'/%3E%3Cstop offset='35%25' stop-color='%23FFE566'/%3E%3Cstop offset='70%25' stop-color='%23F0B824'/%3E%3Cstop offset='100%25' stop-color='%23B87C05'/%3E%3C/linearGradient%3E%3Cfilter id='gl'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='1.5' flood-color='%23FFD700' flood-opacity='0.8'/%3E%3CfeDropShadow dx='1' dy='1.5' stdDeviation='0.8' flood-color='%23000' flood-opacity='0.6'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23gl)'%3E%3Cpath d='M1 1 L1 25.5 L7.5 19 L13 30.5 L17.5 28.5 L12 17 L21 17 Z' fill='%233A2600' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M2 2 L2 24 L7.5 18.5 L12.5 29 L16.5 27 L11.5 16.5 L19.5 16.5 Z' fill='url(%23bg2)'/%3E%3Cpolygon points='2,2 2,23.5 5,18 5,5' fill='%23FFFFFF' opacity='0.85'/%3E%3Cpolygon points='2,2 7,16 6,17 2,5' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E") 1 1, pointer !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  
+  <header role="banner">
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="#" class="nav__logo">Obsidiana</a>
+        <ul class="nav__links" role="list">
+          <li><a href="#listing" class="nav__link">Catalogue</a></li>
+          <li><a href="#moodboard" class="nav__link">Studio</a></li>
+          <li><a href="#editorial" class="nav__link">Atelier</a></li>
+        </ul>
+        <div class="nav__actions">
+          <div class="cart-badge-wrap">
+            <button class="btn btn--icon" id="nav-cart-btn" data-open-cart aria-label="Open cart" data-magnetic>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </button>
+            <span id="cart-count" aria-live="polite" hidden>0</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero__line" aria-hidden="true"></div>
+      <div class="hero__bg" data-parallax="0.15" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-heading">Obsidiana</h1>
+          <p class="hero__subtitle">Where darkness becomes art. Each piece born from volcanic obsidian, refined by master craftsmen. Furniture that defines space rather than fills it.</p>
+          <div class="hero__actions">
+            <div class="magnetic-wrap">
+              <a href="#listing" class="btn btn--gold btn--lg" data-magnetic id="hero-explore-btn">
+                Explore Collection
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+            <div class="magnetic-wrap">
+              <button class="btn btn--ghost btn--lg" id="btn-ar" data-magnetic aria-label="Explore product in augmented reality">
+                Explore in AR
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="hero__viewer" aria-label="3D product viewer">
+          <div id="hero-3d-loading" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:2;pointer-events:none;">
+            <span style="font-family:var(--font-heading);font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-gold);opacity:0.6">Loading 3D Model&hellip;</span>
+          </div>
+          <canvas id="hero-3d-canvas" aria-label="Interactive 3D furniture model — drag to rotate, scroll to zoom"></canvas>
+          <div id="hero-3d-fallback" role="img" aria-label="Luxury furniture showcase"></div>
+        </div>
+      </div>
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <span class="hero__scroll-label">Scroll</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__inner">
+        <span class="ticker__item"><span class="ticker__dot"></span>Hand-crafted Excellence</span>
+        <span class="ticker__item"><span class="ticker__dot"></span>Obsidian Materials</span>
+        <span class="ticker__item"><span class="ticker__dot"></span>Gold Accents</span>
+        <span class="ticker__item"><span class="ticker__dot"></span>Bespoke Design</span>
+        <span class="ticker__item"><span class="ticker__dot"></span>Limited Edition</span>
+        <span class="ticker__item"><span class="ticker__dot"></span>Master Craftsmanship</span>
+        <span class="ticker__item"><span class="ticker__dot"></span>Free White-Glove Delivery</span>
+        <span class="ticker__item"><span class="ticker__dot"></span>10-Year Warranty</span>
+      </div>
+    </div>
+
+    <!-- PRODUCT LISTING — 40 products -->
+    <section class="listing" id="listing" aria-labelledby="listing-heading">
+      <div class="container" style="margin-bottom:var(--space-8)">
+        <h2 class="animate-fade-up section-title" id="listing-heading">The Catalogue</h2>
+      </div>
+      <div class="listing__controls">
+        <div class="search-wrap" role="search">
+          <span class="search-wrap__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <input type="search" id="product-search" placeholder="Search pieces..." aria-label="Search products">
+        </div>
+        <div class="filter-tags" role="group" aria-label="Filter by category">
+          <button class="filter-tag is-active" data-filter-tag="all">All</button>
+          <button class="filter-tag" data-filter-tag="seating">Seating</button>
+          <button class="filter-tag" data-filter-tag="tables">Tables</button>
+          <button class="filter-tag" data-filter-tag="storage">Storage</button>
+          <button class="filter-tag" data-filter-tag="bedroom">Bedroom</button>
+          <button class="filter-tag" data-filter-tag="accent">Accent</button>
+        </div>
+      </div>
+      <p class="listing__meta animate-fade-up" aria-live="polite" aria-atomic="true">Showing <span id="result-count">6 pieces</span></p>
+      <div id="product-grid" aria-label="Product catalogue">
+
+        <!-- p001 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p001" data-name="Noir Lounge Chair" data-price="$4,200" data-category="Seating" data-tags="seating,chair,featured" data-desc="Hand-sculpted obsidian velvet upholstery with tapered brushed-gold legs. Limited to 48 per year."><div class="product-card__media"><img class="product-card__img" src="assets/images/p001-noir-lounge-chair.jpg" alt="Noir Lounge Chair" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p001">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Noir Lounge Chair</h3><p class="product-card__desc">Obsidian velvet with tapered brushed-gold legs.</p><div class="product-card__footer"><span class="product-card__price">$4,200</span><button class="btn btn--cart btn--sm" data-add-to-cart="p001"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p002 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p002" data-name="Sapphire Sofa" data-price="$12,800" data-category="Seating" data-tags="seating,sofa,featured" data-desc="Three-seater midnight navy velvet, architectural low-profile silhouette with solid brass corner caps."><div class="product-card__media"><img class="product-card__img" src="assets/images/p002-sapphire-sofa.jpg" alt="Sapphire Sofa" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p002">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Sapphire Sofa</h3><p class="product-card__desc">Midnight navy velvet, architectural low-profile.</p><div class="product-card__footer"><span class="product-card__price">$12,800</span><button class="btn btn--cart btn--sm" data-add-to-cart="p002"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p003 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p003" data-name="Obsidian Coffee Table" data-price="$6,900" data-category="Tables" data-tags="tables,coffee-table,featured" data-desc="Marquina black marble top with hand-poured gold veining, angular geometric steel base."><div class="product-card__media"><img class="product-card__img" src="assets/images/p003-obsidian-coffee-table.jpg" alt="Obsidian Coffee Table" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p003">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Tables</span><h3 class="product-card__title">Obsidian Coffee Table</h3><p class="product-card__desc">Marquina marble, hand-poured gold veining.</p><div class="product-card__footer"><span class="product-card__price">$6,900</span><button class="btn btn--cart btn--sm" data-add-to-cart="p003"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p004 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p004" data-name="Onyx Wall Shelving" data-price="$3,400" data-category="Storage" data-tags="storage,shelving" data-desc="Modular black steel frame with solid walnut shelves and brass accent brackets."><div class="product-card__media"><img class="product-card__img" src="assets/images/p004-onyx-wall-shelving.jpg" alt="Onyx Wall Shelving" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p004">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Storage</span><h3 class="product-card__title">Onyx Wall Shelving</h3><p class="product-card__desc">Black steel, solid walnut, brass brackets.</p><div class="product-card__footer"><span class="product-card__price">$3,400</span><button class="btn btn--cart btn--sm" data-add-to-cart="p004"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p005 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p005" data-name="Abyss Platform Bed" data-price="$18,500" data-category="Bedroom" data-tags="bedroom,bed,featured" data-desc="Low-profile walnut platform with obsidian channel-tufted headboard and gold underlit accent rail."><div class="product-card__media"><img class="product-card__img" src="assets/images/p005-Abyss-Platform-Bed.jpg" alt="Abyss Platform Bed" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p005">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Bedroom</span><h3 class="product-card__title">Abyss Platform Bed</h3><p class="product-card__desc">Channel-tufted headboard, gold underlit rail.</p><div class="product-card__footer"><span class="product-card__price">$18,500</span><button class="btn btn--cart btn--sm" data-add-to-cart="p005"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p006 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p006" data-name="Vesper Side Chair" data-price="$2,100" data-category="Seating" data-tags="seating,chair,dining" data-desc="Stacking dining side chair in obsidian black leather with hairpin gold legs."><div class="product-card__media"><img class="product-card__img" src="assets/images/p006-vesper-side-chair.jpg" alt="Vesper Side Chair" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p006">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Vesper Side Chair</h3><p class="product-card__desc">Black leather with hairpin gold legs.</p><div class="product-card__footer"><span class="product-card__price">$2,100</span><button class="btn btn--cart btn--sm" data-add-to-cart="p006"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p007 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p007" data-name="Eclipse Armchair" data-price="$5,200" data-category="Seating" data-tags="seating,chair,accent" data-desc="Deep navy velvet with gold-plated armrests and angled obsidian base. A statement piece for any study."><div class="product-card__media"><img class="product-card__img" src="assets/images/p007-eclipse-armchair.jpg" alt="Eclipse Armchair" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p007">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Eclipse Armchair</h3><p class="product-card__desc">Deep navy velvet, gold-plated armrests.</p><div class="product-card__footer"><span class="product-card__price">$5,200</span><button class="btn btn--cart btn--sm" data-add-to-cart="p007"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p008 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p008" data-name="Aurora Accent Chair" data-price="$3,800" data-category="Seating" data-tags="seating,chair,accent" data-desc="Obsidian leather upholstery with hand-set brass nailhead trim and ebonized wood legs."><div class="product-card__media"><img class="product-card__img" src="assets/images/p008-aurora-accent-chair.jpg" alt="Aurora Accent Chair" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p008">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Aurora Accent Chair</h3><p class="product-card__desc">Obsidian leather, brass nailhead trim.</p><div class="product-card__footer"><span class="product-card__price">$3,800</span><button class="btn btn--cart btn--sm" data-add-to-cart="p008"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p009 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p009" data-name="Phantom Chaise" data-price="$7,600" data-category="Seating" data-tags="seating,accent" data-desc="Elongated chaise lounge in black cashmere with gold-leaf accent detailing along the base rail."><div class="product-card__media"><img class="product-card__img" src="assets/images/p009-phantom-chaise.jpg" alt="Phantom Chaise" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p009">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Phantom Chaise</h3><p class="product-card__desc">Black cashmere, gold-leaf base rail accent.</p><div class="product-card__footer"><span class="product-card__price">$7,600</span><button class="btn btn--cart btn--sm" data-add-to-cart="p009"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p010 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p010" data-name="Cinder Two-Seat Sofa" data-price="$8,900" data-category="Seating" data-tags="seating,sofa" data-desc="Compact two-seat sofa in charcoal boucle fabric with obsidian-finish steel frame."><div class="product-card__media"><img class="product-card__img" src="assets/images/p010-cinder-two-seat-sofa.jpg" alt="Cinder Two-Seat Sofa" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p010">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Cinder Two-Seat Sofa</h3><p class="product-card__desc">Charcoal boucle, obsidian steel frame.</p><div class="product-card__footer"><span class="product-card__price">$8,900</span><button class="btn btn--cart btn--sm" data-add-to-cart="p010"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p011 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p011" data-name="Obsidian Dining Table" data-price="$14,500" data-category="Tables" data-tags="tables,dining" data-desc="10-seater dining table with hand-burnished gold inlay and 50mm-thick black marble top."><div class="product-card__media"><img class="product-card__img" src="assets/images/p011-obsidian-dining-table.jpg" alt="Obsidian Dining Table" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p011">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Tables</span><h3 class="product-card__title">Obsidian Dining Table</h3><p class="product-card__desc">10-seater, gold inlay, black marble top.</p><div class="product-card__footer"><span class="product-card__price">$14,500</span><button class="btn btn--cart btn--sm" data-add-to-cart="p011"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p012 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p012" data-name="Celestial Side Table" data-price="$2,600" data-category="Tables" data-tags="tables,accent" data-desc="Organic star-patterned gold base with a thick circular smoked-glass top."><div class="product-card__media"><img class="product-card__img" src="assets/images/p012-celestial-side-table.jpg" alt="Celestial Side Table" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p012">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Tables</span><h3 class="product-card__title">Celestial Side Table</h3><p class="product-card__desc">Star-patterned gold base, smoked glass.</p><div class="product-card__footer"><span class="product-card__price">$2,600</span><button class="btn btn--cart btn--sm" data-add-to-cart="p012"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p013 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p013" data-name="Void Credenza" data-price="$9,800" data-category="Storage" data-tags="storage" data-desc="Matte black lacquer credenza with brushed gold-trimmed drawer pulls, velvet-lined interior compartments."><div class="product-card__media"><img class="product-card__img" src="assets/images/p013-void-credenza.jpg" alt="Void Credenza" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p013">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Storage</span><h3 class="product-card__title">Void Credenza</h3><p class="product-card__desc">Matte black lacquer, gold drawer pulls.</p><div class="product-card__footer"><span class="product-card__price">$9,800</span><button class="btn btn--cart btn--sm" data-add-to-cart="p013"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p014 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p014" data-name="Abyss Media Console" data-price="$6,400" data-category="Storage" data-tags="storage" data-desc="Walnut and black steel media unit with integrated cable management and gold accent handles."><div class="product-card__media"><img class="product-card__img" src="assets/images/p014-abyss-media-console.jpg" alt="Abyss Media Console" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p014">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Storage</span><h3 class="product-card__title">Abyss Media Console</h3><p class="product-card__desc">Walnut and steel, gold accent handles.</p><div class="product-card__footer"><span class="product-card__price">$6,400</span><button class="btn btn--cart btn--sm" data-add-to-cart="p014"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p015 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p015" data-name="Midnight Canopy Bed" data-price="$22,000" data-category="Bedroom" data-tags="bedroom,bed" data-desc="Four-poster king canopy bed in obsidian-stained oak with hand-forged gold finials and draped linen."><div class="product-card__media"><img class="product-card__img" src="assets/images/p015-midnight-canopy-bed.jpg" alt="Midnight Canopy Bed" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p015">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Bedroom</span><h3 class="product-card__title">Midnight Canopy Bed</h3><p class="product-card__desc">Four-poster, obsidian oak, gold finials.</p><div class="product-card__footer"><span class="product-card__price">$22,000</span><button class="btn btn--cart btn--sm" data-add-to-cart="p015"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p016 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p016" data-name="Solstice Nightstand" data-price="$2,900" data-category="Bedroom" data-tags="bedroom" data-desc="Black marble top with aged brass base and single velvet-lined drawer."><div class="product-card__media"><img class="product-card__img" src="assets/images/p016-solstice-nightstand.jpg" alt="Solstice Nightstand" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p016">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Bedroom</span><h3 class="product-card__title">Solstice Nightstand</h3><p class="product-card__desc">Black marble top, brass base, velvet drawer.</p><div class="product-card__footer"><span class="product-card__price">$2,900</span><button class="btn btn--cart btn--sm" data-add-to-cart="p016"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p017 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p017" data-name="Zenith Dining Chair" data-price="$1,800" data-category="Seating" data-tags="seating,dining" data-desc="Sculptural dining chair in matte black with a concave back rest and satin-finish gold base."><div class="product-card__media"><img class="product-card__img" src="assets/images/p017-zenith-dining-chair.jpg" alt="Zenith Dining Chair" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p017">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Zenith Dining Chair</h3><p class="product-card__desc">Concave backrest, satin gold base.</p><div class="product-card__footer"><span class="product-card__price">$1,800</span><button class="btn btn--cart btn--sm" data-add-to-cart="p017"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p018 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p018" data-name="Meridian Bar Stool" data-price="$1,400" data-category="Seating" data-tags="seating,dining,accent" data-desc="Counter-height stool in black saddle leather with polished brass footrest and adjustable height."><div class="product-card__media"><img class="product-card__img" src="assets/images/p018-meridian-bar-stool.jpg" alt="Meridian Bar Stool" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p018">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Meridian Bar Stool</h3><p class="product-card__desc">Black saddle leather, brass footrest.</p><div class="product-card__footer"><span class="product-card__price">$1,400</span><button class="btn btn--cart btn--sm" data-add-to-cart="p018"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p019 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p019" data-name="Prism Console Table" data-price="$4,100" data-category="Tables" data-tags="tables,accent" data-desc="Geometric brass-and-glass console table with triangulated frame structure. Reflects ambient light beautifully."><div class="product-card__media"><img class="product-card__img" src="assets/images/p019-prism-console-table.jpg" alt="Prism Console Table" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p019">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Tables</span><h3 class="product-card__title">Prism Console Table</h3><p class="product-card__desc">Brass and glass, triangulated structure.</p><div class="product-card__footer"><span class="product-card__price">$4,100</span><button class="btn btn--cart btn--sm" data-add-to-cart="p019"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p020 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p020" data-name="Lux Wardrobe" data-price="$11,200" data-category="Storage" data-tags="storage" data-desc="Six-door wardrobe in hand-lacquered obsidian with push-to-open mechanisms and interior LED strips."><div class="product-card__media"><img class="product-card__img" src="assets/images/p020-lux-wardrobe.jpg" alt="Lux Wardrobe" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p020">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Storage</span><h3 class="product-card__title">Lux Wardrobe</h3><p class="product-card__desc">Lacquered obsidian, push-open, LED strips.</p><div class="product-card__footer"><span class="product-card__price">$11,200</span><button class="btn btn--cart btn--sm" data-add-to-cart="p020"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p021 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p021" data-name="Void Ottoman" data-price="$2,200" data-category="Accent" data-tags="accent" data-desc="Round velvet ottoman in deep charcoal with gold-studded edge trim and matching tray top."><div class="product-card__media"><img class="product-card__img" src="assets/images/p021-void-ottoman.jpg" alt="Void Ottoman" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p021">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Accent</span><h3 class="product-card__title">Void Ottoman</h3><p class="product-card__desc">Charcoal velvet, gold-studded edge trim.</p><div class="product-card__footer"><span class="product-card__price">$2,200</span><button class="btn btn--cart btn--sm" data-add-to-cart="p021"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p022 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p022" data-name="Fracture Bookcase" data-price="$5,600" data-category="Storage" data-tags="storage" data-desc="Asymmetric open bookcase in black-stained oak with structural gold rod accents and angled shelves."><div class="product-card__media"><img class="product-card__img" src="assets/images/p022-fracture-bookcase.jpg" alt="Fracture Bookcase" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p022">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Storage</span><h3 class="product-card__title">Fracture Bookcase</h3><p class="product-card__desc">Asymmetric black oak, gold rod structure.</p><div class="product-card__footer"><span class="product-card__price">$5,600</span><button class="btn btn--cart btn--sm" data-add-to-cart="p022"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p023 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p023" data-name="Vega Accent Table" data-price="$1,900" data-category="Tables" data-tags="tables,accent" data-desc="Sculptural C-shaped side table in powder-coated steel with a terrazzo-look white and gold top."><div class="product-card__media"><img class="product-card__img" src="assets/images/p023-vega-accent-table.jpg" alt="Vega Accent Table" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p023">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Tables</span><h3 class="product-card__title">Vega Accent Table</h3><p class="product-card__desc">C-shaped steel, terrazzo gold top.</p><div class="product-card__footer"><span class="product-card__price">$1,900</span><button class="btn btn--cart btn--sm" data-add-to-cart="p023"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p024 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p024" data-name="Dusk Dresser" data-price="$7,800" data-category="Bedroom" data-tags="bedroom" data-desc="Seven-drawer dresser in matte obsidian lacquer with an integrated brass mirror frame and velvet-lined drawers."><div class="product-card__media"><img class="product-card__img" src="assets/images/p024-dusk-dresser.jpg" alt="Dusk Dresser" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p024">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Bedroom</span><h3 class="product-card__title">Dusk Dresser</h3><p class="product-card__desc">Obsidian lacquer, brass mirror, velvet drawers.</p><div class="product-card__footer"><span class="product-card__price">$7,800</span><button class="btn btn--cart btn--sm" data-add-to-cart="p024"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p025 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p025" data-name="Crater Nesting Tables" data-price="$3,200" data-category="Tables" data-tags="tables,accent" data-desc="Set of three nesting side tables in black-stained walnut with varying heights and gold inlay edges."><div class="product-card__media"><img class="product-card__img" src="assets/images/p025-crater-nesting-tables.jpg" alt="Crater Nesting Tables" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p025">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Tables</span><h3 class="product-card__title">Crater Nesting Tables</h3><p class="product-card__desc">Set of 3, black walnut, gold inlay edges.</p><div class="product-card__footer"><span class="product-card__price">$3,200</span><button class="btn btn--cart btn--sm" data-add-to-cart="p025"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p026 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p026" data-name="Nova Reading Chair" data-price="$4,900" data-category="Seating" data-tags="seating,accent" data-desc="Generous winged reading chair in cognac-dyed obsidian leather with a swivel base in burnished gold."><div class="product-card__media"><img class="product-card__img" src="assets/images/p026-nova-reading-chair.jpg" alt="Nova Reading Chair" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p026">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Nova Reading Chair</h3><p class="product-card__desc">Cognac leather, burnished gold swivel base.</p><div class="product-card__footer"><span class="product-card__price">$4,900</span><button class="btn btn--cart btn--sm" data-add-to-cart="p026"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p027 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p027" data-name="Equinox Writing Desk" data-price="$8,200" data-category="Tables" data-tags="tables" data-desc="Executive writing desk in black-lacquered walnut with integrated brass drawer pulls and leather desk pad."><div class="product-card__media"><img class="product-card__img" src="assets/images/p027-equinox-writing-desk.jpg" alt="Equinox Writing Desk" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p027">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Tables</span><h3 class="product-card__title">Equinox Writing Desk</h3><p class="product-card__desc">Black walnut, brass pulls, leather pad.</p><div class="product-card__footer"><span class="product-card__price">$8,200</span><button class="btn btn--cart btn--sm" data-add-to-cart="p027"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p028 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p028" data-name="Apex Floor Lamp" data-price="$3,100" data-category="Accent" data-tags="accent" data-desc="Geometric black steel arc floor lamp with a handblown smoked glass shade and dimmer control."><div class="product-card__media"><img class="product-card__img" src="assets/images/p028-apex-floor-lamp.jpg" alt="Apex Floor Lamp" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p028">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Accent</span><h3 class="product-card__title">Apex Floor Lamp</h3><p class="product-card__desc">Black steel arc, smoked glass shade.</p><div class="product-card__footer"><span class="product-card__price">$3,100</span><button class="btn btn--cart btn--sm" data-add-to-cart="p028"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p029 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p029" data-name="Rift TV Unit" data-price="$5,800" data-category="Storage" data-tags="storage" data-desc="Low-profile black matte TV unit with floating design, back-lit panel display, and gold hairpin legs."><div class="product-card__media"><img class="product-card__img" src="assets/images/p029-rift-tv-unit.jpg" alt="Rift TV Unit" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p029">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Storage</span><h3 class="product-card__title">Rift TV Unit</h3><p class="product-card__desc">Floating matte black, back-lit panel, gold legs.</p><div class="product-card__footer"><span class="product-card__price">$5,800</span><button class="btn btn--cart btn--sm" data-add-to-cart="p029"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p030 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p030" data-name="Umbra Velvet Sofa" data-price="$16,400" data-category="Seating" data-tags="seating,sofa" data-desc="Grand four-seater in deep burgundy-black velvet with tufted seat cushions and gold plinth base."><div class="product-card__media"><img class="product-card__img" src="assets/images/p030-umbra-velvet-sofa.jpg" alt="Umbra Velvet Sofa" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p030">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Umbra Velvet Sofa</h3><p class="product-card__desc">Burgundy-black velvet, gold plinth base.</p><div class="product-card__footer"><span class="product-card__price">$16,400</span><button class="btn btn--cart btn--sm" data-add-to-cart="p030"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p031 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p031" data-name="Styx Lounge Table" data-price="$4,700" data-category="Tables" data-tags="tables" data-desc="Boat-shaped lounge table in black-stained oak with paired gold rail legs. Seats a sofa grouping perfectly."><div class="product-card__media"><img class="product-card__img" src="assets/images/p031-styx-lounge-table.jpg" alt="Styx Lounge Table" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p031">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Tables</span><h3 class="product-card__title">Styx Lounge Table</h3><p class="product-card__desc">Boat-shaped black oak, paired gold rail legs.</p><div class="product-card__footer"><span class="product-card__price">$4,700</span><button class="btn btn--cart btn--sm" data-add-to-cart="p031"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p032 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p032" data-name="Monolith Shelving Tower" data-price="$4,800" data-category="Storage" data-tags="storage" data-desc="Tall single-column shelving tower in black powder-coat with thin walnut shelf insets and brass edge banding."><div class="product-card__media"><img class="product-card__img" src="assets/images/p032-monolith-shelving-tower.jpg" alt="Monolith Shelving Tower" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p032">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Storage</span><h3 class="product-card__title">Monolith Shelving Tower</h3><p class="product-card__desc">Black powder-coat, walnut insets, brass edge.</p><div class="product-card__footer"><span class="product-card__price">$4,800</span><button class="btn btn--cart btn--sm" data-add-to-cart="p032"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p033 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p033" data-name="Penumbra Bed Frame" data-price="$14,200" data-category="Bedroom" data-tags="bedroom,bed" data-desc="King platform bed in obsidian leather with micro-quilted headboard and rose-gold accent side rails."><div class="product-card__media"><img class="product-card__img" src="assets/images/p033-penumbra-bed-frame.jpg" alt="Penumbra Bed Frame" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p033">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Bedroom</span><h3 class="product-card__title">Penumbra Bed Frame</h3><p class="product-card__desc">Micro-quilted leather headboard, rose-gold rails.</p><div class="product-card__footer"><span class="product-card__price">$14,200</span><button class="btn btn--cart btn--sm" data-add-to-cart="p033"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p034 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p034" data-name="Halo Pendant (Table)" data-price="$2,400" data-category="Accent" data-tags="accent" data-desc="Table-mounted pendant in hand-blown smoked crystal with a matte black cord and gold canopy fitting."><div class="product-card__media"><img class="product-card__img" src="assets/images/p034-halo-pendant.jpg" alt="Halo Pendant Table" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p034">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Accent</span><h3 class="product-card__title">Halo Pendant</h3><p class="product-card__desc">Smoked crystal, black cord, gold canopy.</p><div class="product-card__footer"><span class="product-card__price">$2,400</span><button class="btn btn--cart btn--sm" data-add-to-cart="p034"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p035 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p035" data-name="Nadir Bench" data-price="$3,700" data-category="Seating" data-tags="seating,accent" data-desc="Upholstered bench in textured obsidian fabric with blackened steel legs and a tufted seat."><div class="product-card__media"><img class="product-card__img" src="assets/images/p035-nadir-bench.jpg" alt="Nadir Bench" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p035">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Nadir Bench</h3><p class="product-card__desc">Textured obsidian fabric, tufted seat.</p><div class="product-card__footer"><span class="product-card__price">$3,700</span><button class="btn btn--cart btn--sm" data-add-to-cart="p035"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p036 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p036" data-name="Gravity Dining Set" data-price="$19,800" data-category="Seating" data-tags="seating,dining" data-desc="Six-piece dining set: obsidian marble table + 5 velvet chairs with gold base â€” a complete statement room."><div class="product-card__media"><img class="product-card__img" src="assets/images/p036-gravity-dining-set.jpg" alt="Gravity Dining Set" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p036">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Dining</span><h3 class="product-card__title">Gravity Dining Set</h3><p class="product-card__desc">Table + 5 velvet chairs, complete statement.</p><div class="product-card__footer"><span class="product-card__price">$19,800</span><button class="btn btn--cart btn--sm" data-add-to-cart="p036"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p037 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p037" data-name="Liminal Mirror" data-price="$1,600" data-category="Accent" data-tags="accent" data-desc="Oversized arch mirror in matte-black frame with a thin inner gold bevel. A room-defining statement piece."><div class="product-card__media"><img class="product-card__img" src="assets/images/p037-liminal-mirror.jpg" alt="Liminal Mirror" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p037">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Accent</span><h3 class="product-card__title">Liminal Mirror</h3><p class="product-card__desc">Arch form, matte black, gold inner bevel.</p><div class="product-card__footer"><span class="product-card__price">$1,600</span><button class="btn btn--cart btn--sm" data-add-to-cart="p037"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p038 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p038" data-name="Corvo King Headboard" data-price="$4,500" data-category="Bedroom" data-tags="bedroom" data-desc="Wall-mounted king headboard in pleated black linen with a hand-stitched geometric quilted pattern."><div class="product-card__media"><img class="product-card__img" src="assets/images/p038-corvo-king-headboard.jpg" alt="Corvo King Headboard" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p038">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Bedroom</span><h3 class="product-card__title">Corvo King Headboard</h3><p class="product-card__desc">Pleated black linen, geometric quilted.</p><div class="product-card__footer"><span class="product-card__price">$4,500</span><button class="btn btn--cart btn--sm" data-add-to-cart="p038"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p039 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p039" data-name="Raven Sofa Sectional" data-price="$24,500" data-category="Seating" data-tags="seating,sofa" data-desc="L-shaped modular sectional in deep charcoal performance velvet with a polished black steel base and recessed LED lighting."><div class="product-card__media"><img class="product-card__img" src="assets/images/p039-raven-sofa-sectional.jpg" alt="Raven Sofa Sectional" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p039">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Seating</span><h3 class="product-card__title">Raven Sofa Sectional</h3><p class="product-card__desc">L-shaped charcoal velvet, recessed LED base.</p><div class="product-card__footer"><span class="product-card__price">$24,500</span><button class="btn btn--cart btn--sm" data-add-to-cart="p039"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+        <!-- p040 -->
+        <div class="card-reveal-wrap"><article class="product-card" data-tilt data-product-card data-product-id="p040" data-name="Obsidiana Signature Suite" data-price="$68,000" data-category="Bedroom" data-tags="bedroom" data-desc="Our complete bespoke bedroom suite: Abyss bed, Dusk dresser, Solstice nightstands (x2), and Corvo headboard. Handcrafted to order."><div class="product-card__media"><img class="product-card__img" src="assets/images/p040-obsidiana-signature-suite.jpg" alt="Obsidiana Signature Suite" loading="lazy" width="800" height="600"><div class="product-card__overlay"><button class="btn btn--ghost btn--sm" data-quickview="p040">Quick View</button></div></div><div class="product-card__body"><span class="product-card__category">Bedroom</span><h3 class="product-card__title">Signature Suite</h3><p class="product-card__desc">Complete bespoke bedroom â€” handcrafted to order.</p><div class="product-card__footer"><span class="product-card__price">$68,000</span><button class="btn btn--cart btn--sm" data-add-to-cart="p040"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div></div></article></div>
+
+      </div>
+
+      <!-- View More / View Less Button -->
+      <div style="text-align:center">
+        <button id="view-all-btn" class="btn btn--gold" style="margin-top:2rem">
+          <span id="view-all-btn-text">View More</span>
+          <svg id="view-all-btn-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- MOODBOARD — Design Your Space -->
+    <section class="moodboard" id="moodboard" aria-labelledby="moodboard-heading">
+      <div class="container" style="margin-bottom:var(--space-8)">
+        <h2 class="animate-fade-up section-title" id="moodboard-heading" aria-label="Studio">Studio
+          <span style="font-size:0.55em;color:var(--color-gold);cursor:help;vertical-align:middle;margin-left:0.4em" title="Drag furniture pieces from the sidebar onto the canvas to design your space. Move them freely, then save or export your layout." aria-label="Help: drag pieces from the sidebar onto the canvas to design your layout">&#9432;</span>
+        </h2>
+        <p class="animate-fade-up delay-1" style="max-width:560px;margin-top:var(--space-2);color:var(--text-secondary)">
+          Drag any piece from the sidebar to the canvas. Reposition freely. When happy &mdash; save or export as a PNG image.
+        </p>
+      </div>
+      <div class="moodboard__layout">
+        <aside class="moodboard__sidebar" id="moodboard-sidebar" aria-label="Product thumbnails — drag to canvas">
+          <p class="moodboard__sidebar-title">Drag to Canvas</p>
+                    
+          <div class="moodboard-sidebar-item" data-src="assets/images/p001-noir-lounge-chair.jpg" data-alt="Noir Lounge Chair" role="button" tabindex="0" aria-label="Add Noir Lounge Chair"><img src="assets/images/p001-noir-lounge-chair.jpg" alt="Noir Lounge Chair" loading="lazy"><span class="moodboard-sidebar-item__label">Noir Lounge Chair</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p002-sapphire-sofa.jpg" data-alt="Sapphire Sofa" role="button" tabindex="0" aria-label="Add Sapphire Sofa"><img src="assets/images/p002-sapphire-sofa.jpg" alt="Sapphire Sofa" loading="lazy"><span class="moodboard-sidebar-item__label">Sapphire Sofa</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p003-obsidian-coffee-table.jpg" data-alt="Obsidian Coffee Table" role="button" tabindex="0" aria-label="Add Obsidian Coffee Table"><img src="assets/images/p003-obsidian-coffee-table.jpg" alt="Obsidian Coffee Table" loading="lazy"><span class="moodboard-sidebar-item__label">Obsidian Coffee Table</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p004-onyx-wall-shelving.jpg" data-alt="Onyx Wall Shelving" role="button" tabindex="0" aria-label="Add Onyx Wall Shelving"><img src="assets/images/p004-onyx-wall-shelving.jpg" alt="Onyx Wall Shelving" loading="lazy"><span class="moodboard-sidebar-item__label">Onyx Wall Shelving</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p005-Abyss-Platform-Bed.jpg" data-alt="Abyss Platform Bed" role="button" tabindex="0" aria-label="Add Abyss Platform Bed"><img src="assets/images/p005-Abyss-Platform-Bed.jpg" alt="Abyss Platform Bed" loading="lazy"><span class="moodboard-sidebar-item__label">Abyss Platform Bed</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p006-vesper-side-chair.jpg" data-alt="Vesper Side Chair" role="button" tabindex="0" aria-label="Add Vesper Side Chair"><img src="assets/images/p006-vesper-side-chair.jpg" alt="Vesper Side Chair" loading="lazy"><span class="moodboard-sidebar-item__label">Vesper Side Chair</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p007-eclipse-armchair.jpg" data-alt="Eclipse Armchair" role="button" tabindex="0" aria-label="Add Eclipse Armchair"><img src="assets/images/p007-eclipse-armchair.jpg" alt="Eclipse Armchair" loading="lazy"><span class="moodboard-sidebar-item__label">Eclipse Armchair</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p008-aurora-accent-chair.jpg" data-alt="Aurora Accent Chair" role="button" tabindex="0" aria-label="Add Aurora Accent Chair"><img src="assets/images/p008-aurora-accent-chair.jpg" alt="Aurora Accent Chair" loading="lazy"><span class="moodboard-sidebar-item__label">Aurora Accent Chair</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p009-phantom-chaise.jpg" data-alt="Phantom Chaise" role="button" tabindex="0" aria-label="Add Phantom Chaise"><img src="assets/images/p009-phantom-chaise.jpg" alt="Phantom Chaise" loading="lazy"><span class="moodboard-sidebar-item__label">Phantom Chaise</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p010-cinder-two-seat-sofa.jpg" data-alt="Cinder Two-Seat Sofa" role="button" tabindex="0" aria-label="Add Cinder Two-Seat Sofa"><img src="assets/images/p010-cinder-two-seat-sofa.jpg" alt="Cinder Two-Seat Sofa" loading="lazy"><span class="moodboard-sidebar-item__label">Cinder Two-Seat Sofa</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p011-obsidian-dining-table.jpg" data-alt="Obsidian Dining Table" role="button" tabindex="0" aria-label="Add Obsidian Dining Table"><img src="assets/images/p011-obsidian-dining-table.jpg" alt="Obsidian Dining Table" loading="lazy"><span class="moodboard-sidebar-item__label">Obsidian Dining Table</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p012-celestial-side-table.jpg" data-alt="Celestial Side Table" role="button" tabindex="0" aria-label="Add Celestial Side Table"><img src="assets/images/p012-celestial-side-table.jpg" alt="Celestial Side Table" loading="lazy"><span class="moodboard-sidebar-item__label">Celestial Side Table</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p013-void-credenza.jpg" data-alt="Void Credenza" role="button" tabindex="0" aria-label="Add Void Credenza"><img src="assets/images/p013-void-credenza.jpg" alt="Void Credenza" loading="lazy"><span class="moodboard-sidebar-item__label">Void Credenza</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p014-abyss-media-console.jpg" data-alt="Abyss Media Console" role="button" tabindex="0" aria-label="Add Abyss Media Console"><img src="assets/images/p014-abyss-media-console.jpg" alt="Abyss Media Console" loading="lazy"><span class="moodboard-sidebar-item__label">Abyss Media Console</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p015-midnight-canopy-bed.jpg" data-alt="Midnight Canopy Bed" role="button" tabindex="0" aria-label="Add Midnight Canopy Bed"><img src="assets/images/p015-midnight-canopy-bed.jpg" alt="Midnight Canopy Bed" loading="lazy"><span class="moodboard-sidebar-item__label">Midnight Canopy Bed</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p016-solstice-nightstand.jpg" data-alt="Solstice Nightstand" role="button" tabindex="0" aria-label="Add Solstice Nightstand"><img src="assets/images/p016-solstice-nightstand.jpg" alt="Solstice Nightstand" loading="lazy"><span class="moodboard-sidebar-item__label">Solstice Nightstand</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p017-zenith-dining-chair.jpg" data-alt="Zenith Dining Chair" role="button" tabindex="0" aria-label="Add Zenith Dining Chair"><img src="assets/images/p017-zenith-dining-chair.jpg" alt="Zenith Dining Chair" loading="lazy"><span class="moodboard-sidebar-item__label">Zenith Dining Chair</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p018-meridian-bar-stool.jpg" data-alt="Meridian Bar Stool" role="button" tabindex="0" aria-label="Add Meridian Bar Stool"><img src="assets/images/p018-meridian-bar-stool.jpg" alt="Meridian Bar Stool" loading="lazy"><span class="moodboard-sidebar-item__label">Meridian Bar Stool</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p019-prism-console-table.jpg" data-alt="Prism Console Table" role="button" tabindex="0" aria-label="Add Prism Console Table"><img src="assets/images/p019-prism-console-table.jpg" alt="Prism Console Table" loading="lazy"><span class="moodboard-sidebar-item__label">Prism Console Table</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p020-lux-wardrobe.jpg" data-alt="Lux Wardrobe" role="button" tabindex="0" aria-label="Add Lux Wardrobe"><img src="assets/images/p020-lux-wardrobe.jpg" alt="Lux Wardrobe" loading="lazy"><span class="moodboard-sidebar-item__label">Lux Wardrobe</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p021-void-ottoman.jpg" data-alt="Void Ottoman" role="button" tabindex="0" aria-label="Add Void Ottoman"><img src="assets/images/p021-void-ottoman.jpg" alt="Void Ottoman" loading="lazy"><span class="moodboard-sidebar-item__label">Void Ottoman</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p022-fracture-bookcase.jpg" data-alt="Fracture Bookcase" role="button" tabindex="0" aria-label="Add Fracture Bookcase"><img src="assets/images/p022-fracture-bookcase.jpg" alt="Fracture Bookcase" loading="lazy"><span class="moodboard-sidebar-item__label">Fracture Bookcase</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p023-vega-accent-table.jpg" data-alt="Vega Accent Table" role="button" tabindex="0" aria-label="Add Vega Accent Table"><img src="assets/images/p023-vega-accent-table.jpg" alt="Vega Accent Table" loading="lazy"><span class="moodboard-sidebar-item__label">Vega Accent Table</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p024-dusk-dresser.jpg" data-alt="Dusk Dresser" role="button" tabindex="0" aria-label="Add Dusk Dresser"><img src="assets/images/p024-dusk-dresser.jpg" alt="Dusk Dresser" loading="lazy"><span class="moodboard-sidebar-item__label">Dusk Dresser</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p025-crater-nesting-tables.jpg" data-alt="Crater Nesting Tables" role="button" tabindex="0" aria-label="Add Crater Nesting Tables"><img src="assets/images/p025-crater-nesting-tables.jpg" alt="Crater Nesting Tables" loading="lazy"><span class="moodboard-sidebar-item__label">Crater Nesting Tables</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p026-nova-reading-chair.jpg" data-alt="Nova Reading Chair" role="button" tabindex="0" aria-label="Add Nova Reading Chair"><img src="assets/images/p026-nova-reading-chair.jpg" alt="Nova Reading Chair" loading="lazy"><span class="moodboard-sidebar-item__label">Nova Reading Chair</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p027-equinox-writing-desk.jpg" data-alt="Equinox Writing Desk" role="button" tabindex="0" aria-label="Add Equinox Writing Desk"><img src="assets/images/p027-equinox-writing-desk.jpg" alt="Equinox Writing Desk" loading="lazy"><span class="moodboard-sidebar-item__label">Equinox Writing Desk</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p028-apex-floor-lamp.jpg" data-alt="Apex Floor Lamp" role="button" tabindex="0" aria-label="Add Apex Floor Lamp"><img src="assets/images/p028-apex-floor-lamp.jpg" alt="Apex Floor Lamp" loading="lazy"><span class="moodboard-sidebar-item__label">Apex Floor Lamp</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p029-rift-tv-unit.jpg" data-alt="Rift TV Unit" role="button" tabindex="0" aria-label="Add Rift TV Unit"><img src="assets/images/p029-rift-tv-unit.jpg" alt="Rift TV Unit" loading="lazy"><span class="moodboard-sidebar-item__label">Rift TV Unit</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p030-umbra-velvet-sofa.jpg" data-alt="Umbra Velvet Sofa" role="button" tabindex="0" aria-label="Add Umbra Velvet Sofa"><img src="assets/images/p030-umbra-velvet-sofa.jpg" alt="Umbra Velvet Sofa" loading="lazy"><span class="moodboard-sidebar-item__label">Umbra Velvet Sofa</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p031-styx-lounge-table.jpg" data-alt="Styx Lounge Table" role="button" tabindex="0" aria-label="Add Styx Lounge Table"><img src="assets/images/p031-styx-lounge-table.jpg" alt="Styx Lounge Table" loading="lazy"><span class="moodboard-sidebar-item__label">Styx Lounge Table</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p032-monolith-shelving-tower.jpg" data-alt="Monolith Shelving Tower" role="button" tabindex="0" aria-label="Add Monolith Shelving Tower"><img src="assets/images/p032-monolith-shelving-tower.jpg" alt="Monolith Shelving Tower" loading="lazy"><span class="moodboard-sidebar-item__label">Monolith Shelving Tower</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p033-penumbra-bed-frame.jpg" data-alt="Penumbra Bed Frame" role="button" tabindex="0" aria-label="Add Penumbra Bed Frame"><img src="assets/images/p033-penumbra-bed-frame.jpg" alt="Penumbra Bed Frame" loading="lazy"><span class="moodboard-sidebar-item__label">Penumbra Bed Frame</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p034-halo-pendant.jpg" data-alt="Halo Pendant" role="button" tabindex="0" aria-label="Add Halo Pendant"><img src="assets/images/p034-halo-pendant.jpg" alt="Halo Pendant" loading="lazy"><span class="moodboard-sidebar-item__label">Halo Pendant</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p035-nadir-bench.jpg" data-alt="Nadir Bench" role="button" tabindex="0" aria-label="Add Nadir Bench"><img src="assets/images/p035-nadir-bench.jpg" alt="Nadir Bench" loading="lazy"><span class="moodboard-sidebar-item__label">Nadir Bench</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p036-gravity-dining-set.jpg" data-alt="Gravity Dining Set" role="button" tabindex="0" aria-label="Add Gravity Dining Set"><img src="assets/images/p036-gravity-dining-set.jpg" alt="Gravity Dining Set" loading="lazy"><span class="moodboard-sidebar-item__label">Gravity Dining Set</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p037-liminal-mirror.jpg" data-alt="Liminal Mirror" role="button" tabindex="0" aria-label="Add Liminal Mirror"><img src="assets/images/p037-liminal-mirror.jpg" alt="Liminal Mirror" loading="lazy"><span class="moodboard-sidebar-item__label">Liminal Mirror</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p038-corvo-king-headboard.jpg" data-alt="Corvo King Headboard" role="button" tabindex="0" aria-label="Add Corvo King Headboard"><img src="assets/images/p038-corvo-king-headboard.jpg" alt="Corvo King Headboard" loading="lazy"><span class="moodboard-sidebar-item__label">Corvo King Headboard</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p039-raven-sofa-sectional.jpg" data-alt="Raven Sofa Sectional" role="button" tabindex="0" aria-label="Add Raven Sofa Sectional"><img src="assets/images/p039-raven-sofa-sectional.jpg" alt="Raven Sofa Sectional" loading="lazy"><span class="moodboard-sidebar-item__label">Raven Sofa Sectional</span></div>
+          <div class="moodboard-sidebar-item" data-src="assets/images/p040-obsidiana-signature-suite.jpg" data-alt="Obsidiana Signature Suite" role="button" tabindex="0" aria-label="Add Obsidiana Signature Suite"><img src="assets/images/p040-obsidiana-signature-suite.jpg" alt="Obsidiana Signature Suite" loading="lazy"><span class="moodboard-sidebar-item__label">Obsidiana Signature Suite</span></div>
+        
+        </aside>
+        <div id="moodboard-canvas" role="region" aria-label="Moodboard canvas — drop zone"></div>
+      </div>
+      <div class="moodboard__actions animate-fade-up">
+        <button class="btn btn--ghost btn--sm" id="moodboard-clear">Clear</button>
+        <button class="btn btn--ghost-gold btn--sm" id="moodboard-save">Save Board</button>
+        <button class="btn btn--gold btn--sm" id="moodboard-export" data-magnetic>Export PNG</button>
+      </div>
+    </section>
+
+    <!-- EDITORIAL -->
+    <section class="editorial" id="editorial" aria-labelledby="editorial-heading">
+      <div class="editorial__grid">
+        <div class="editorial__visual card-reveal-wrap"><img src="assets/images/p005-Abyss-Platform-Bed.jpg" alt="Abyss Platform Bed in a dark luxury bedroom" loading="lazy" width="1200" height="1500"></div>
+        <div class="editorial__content">
+          <h2 class="section-title animate-fade-up" id="editorial-heading">Atelier</h2>
+          <blockquote class="editorial__quote animate-fade-up delay-1"><em>Darkness</em> is not the absence of light &mdash; it is the presence of depth.</blockquote>
+          <p class="editorial__body animate-fade-up delay-2">Founded in the mountains of northern Spain, Obsidiana channels the raw power of volcanic stone into furniture that commands presence. Every joint is hand-fitted. Every surface, considered. We make forty pieces per year. No more.</p>
+          <p class="editorial__body animate-fade-up delay-3">Our artisans have trained for decades. Our materials are sourced from the same obsidian quarries that supplied ancient civilizations. We believe furniture should outlast generations &mdash; and tell a story worth inheriting.</p>
+          <div class="animate-fade-up delay-4">
+            <div class="divider"></div>
+            <div style="display:flex;gap:var(--space-8)">
+              <div><div style="font-family:var(--font-heading);font-size:var(--text-3xl);font-weight:var(--weight-bold);background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">40</div><div style="font-size:var(--text-sm);color:var(--text-muted);margin-top:4px">Pieces per year</div></div>
+              <div><div style="font-family:var(--font-heading);font-size:var(--text-3xl);font-weight:var(--weight-bold);background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">1982</div><div style="font-size:var(--text-sm);color:var(--text-muted);margin-top:4px">Established</div></div>
+              <div><div style="font-family:var(--font-heading);font-size:var(--text-3xl);font-weight:var(--weight-bold);background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">10yr</div><div style="font-size:var(--text-sm);color:var(--text-muted);margin-top:4px">Warranty</div></div>
+            </div>
+          </div>
+          <div class="animate-fade-up delay-5">
+            <a href="#listing" class="btn btn--gold" data-magnetic>Explore The Collection</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop" role="presentation"></div>
+  <div class="modal" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="modal__panel glass-card">
+      <button class="modal__close" id="modal-close" aria-label="Close product detail">&times;</button>
+      <div class="modal__grid">
+        <div class="modal__visual"><img src="" alt="" id="modal-product-img"></div>
+        <div class="modal__content">
+          <span class="modal__category" id="modal-product-category"></span>
+          <h2 class="modal__title" id="modal-product-title"></h2>
+          <div class="modal__price" id="modal-product-price"></div>
+          <p class="modal__desc" id="modal-product-desc"></p>
+          <div style="display:flex;gap:var(--space-2);margin-top:auto">
+            <button class="btn btn--gold" id="modal-add-to-cart" data-magnetic><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Add to Cart</button>
+            <button class="btn btn--ghost" id="modal-wishlist" aria-label="Save to wishlist" title="Add to wishlist"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="modal-backdrop" id="cart-backdrop" role="presentation"></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Curation</h2>
+      <button class="btn btn--icon" id="cart-close" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-drawer__body" id="cart-body">
+      <div class="cart-empty"><p>Your curation is empty.</p><p class="cart-empty__sub">Discover our collection.</p></div>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-total">
+        <span class="cart-total__label">Total</span>
+        <span class="cart-total__value" id="cart-total-value">$0</span>
+      </div>
+      <button class="btn btn--gold" id="btn-request-consultation" style="width:100%" data-magnetic aria-label="Request a design consultation">
+        Request Consultation
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONSULTATION MODAL -->
+  <div class="consult-modal" id="consultation-modal" role="dialog" aria-modal="true" aria-labelledby="consult-title">
+    <div class="consult-modal__panel glass-card">
+      <button class="consult-modal__close" id="consultation-modal-close" aria-label="Close consultation form">&times;</button>
+      <div id="consultation-form-wrap">
+        <p class="consult-modal__title" id="consult-title">Request a Consultation</p>
+        <p class="consult-modal__sub">Our concierge will respond within 24 hours to arrange your private appointment.</p>
+        <form id="consultation-form" novalidate>
+          <div class="consult-field"><input type="text"  placeholder="Your Name"         required aria-label="Your name"></div>
+          <div class="consult-field"><input type="email" placeholder="Your Email"        required aria-label="Your email"></div>
+          <div class="consult-field"><input type="tel"   placeholder="Phone (optional)"          aria-label="Your phone number"></div>
+          <div class="consult-field"><textarea rows="4"  placeholder="Tell us about your vision&hellip;" aria-label="Your message"></textarea></div>
+          <button type="submit" class="btn btn--gold" style="width:100%" data-magnetic>Submit Request</button>
+        </form>
+        <div id="consultation-success" aria-live="polite">
+          <div class="consult-success__icon">&#10003;</div>
+          <p class="consult-success__title">Thank You.</p>
+          <p class="consult-success__sub">Your request has been received. Our concierge will be in touch within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__main">
+      <div>
+        <div class="footer__brand-name" aria-label="Obsidiana">Obsidiana</div>
+        <p class="footer__tagline">Where darkness becomes art.<br>Forty pieces per year. No more.</p>
+        <form class="newsletter" id="newsletter-form" novalidate style="margin-top:var(--space-5)">
+          <p class="footer__col-title" style="margin-bottom:var(--space-3)">Receive Invitations</p>
+          <div class="newsletter__input-wrap">
+            <input type="email" class="newsletter__input" placeholder="your@email.com" aria-label="Email for newsletter" required>
+            <button type="submit" class="newsletter__btn" aria-label="Subscribe">Join</button>
+          </div>
+          <p class="newsletter__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div>
+        <p class="footer__col-title">Collection</p>
+        <ul class="footer__links">
+          <li><a href="#listing" class="footer__link">Seating</a></li>
+          <li><a href="#listing" class="footer__link">Tables</a></li>
+          <li><a href="#listing" class="footer__link">Storage</a></li>
+          <li><a href="#listing" class="footer__link">Bedroom</a></li>
+          <li><a href="#listing" class="footer__link">Bespoke</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Atelier</p>
+        <ul class="footer__links">
+          <li><a href="#editorial" class="footer__link">Our Story</a></li>
+          <li><a href="#" class="footer__link">Craftsmanship</a></li>
+          <li><a href="#" class="footer__link">Materials</a></li>
+          <li><a href="#" class="footer__link">Artisans</a></li>
+          <li><a href="#" class="footer__link">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Service</p>
+        <ul class="footer__links">
+          <li><a href="#" class="footer__link">White-Glove Delivery</a></li>
+          <li><a href="#" class="footer__link">10-Year Warranty</a></li>
+          <li><a href="#" class="footer__link">Showrooms</a></li>
+          <li><a href="#" class="footer__link">Care Guide</a></li>
+          <li><a href="#" class="footer__link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; 2026 Obsidiana. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal links">
+        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/vendor/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/moodboard.js"></script>
+  <script type="module" src="js/search.js"></script>
+  <script src="js/3d-viewer.js" defer></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

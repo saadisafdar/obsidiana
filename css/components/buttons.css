@@ -1,0 +1,163 @@
+﻿/* ============================================================
+   OBSIDIANA — BUTTON COMPONENTS
+   Magnetic, Ripple, Gold CTA, Ghost
+   ============================================================ */
+
+/* ── BASE BUTTON ───────────────────────────────────────────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 0.9rem 2.2rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  border: none;
+  overflow: hidden;
+  cursor: none;
+  user-select: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-base) var(--ease-bounce),
+              box-shadow var(--duration-base) var(--ease-out-expo),
+              background-position var(--duration-slow) var(--ease-out-expo);
+  will-change: transform;
+}
+
+/* ── RIPPLE EFFECT (CSS ::after) ───────────────────────────── */
+.btn::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0) translateZ(0);
+  opacity: 0;
+  pointer-events: none;
+  /* JS sets --ripple-x and --ripple-y for exact position */
+  left: var(--ripple-x, 50%);
+  top:  var(--ripple-y, 50%);
+  translate: -50% -50%;
+}
+
+.btn.ripple-active::after {
+  animation: ripple 600ms var(--ease-out-expo) forwards;
+}
+
+/* ── GOLD CTA (primary) ────────────────────────────────────── */
+.btn--gold {
+  background: linear-gradient(105deg,
+    var(--color-gold-dark) 0%,
+    var(--color-gold-light) 40%,
+    var(--color-gold) 60%,
+    var(--color-gold-dark) 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% center;
+  color: var(--color-obsidian);
+}
+
+.btn--gold:hover {
+  background-position: 0% center;
+  transform: scale(1.04) translateZ(0);
+  box-shadow: var(--glow-gold-intense);
+}
+
+.btn--gold:active {
+  transform: scale(0.98) translateZ(0);
+}
+
+/* ── GHOST ─────────────────────────────────────────────────── */
+.btn--ghost {
+  background: transparent;
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: scale(1.04) translateZ(0);
+  box-shadow: var(--glow-gold);
+}
+
+/* ── GHOST GOLD ────────────────────────────────────────────── */
+.btn--ghost-gold {
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid rgba(198, 155, 60, 0.4);
+}
+
+.btn--ghost-gold:hover {
+  background: rgba(198, 155, 60, 0.08);
+  border-color: var(--color-gold);
+  transform: scale(1.04) translateZ(0);
+  box-shadow: var(--glow-gold);
+}
+
+/* ── ICON BUTTON ───────────────────────────────────────────── */
+.btn--icon {
+  padding: 0.75rem;
+  border-radius: var(--radius-full);
+  aspect-ratio: 1;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.btn--icon:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  box-shadow: var(--glow-gold);
+  transform: scale(1.1) translateZ(0);
+}
+
+/* ── MAGNETIC WRAPPER ──────────────────────────────────────── */
+/* JS applies --mag-x, --mag-y to create magnetic pull */
+.magnetic-wrap {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ── ADD TO CART BUTTON ────────────────────────────────────── */
+.btn--cart {
+  background: var(--color-charcoal);
+  color: var(--color-white);
+  border: 1px solid var(--border-subtle);
+  gap: var(--space-1);
+}
+
+.btn--cart:hover {
+  background: var(--color-charcoal-mid);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: scale(1.04) translateZ(0);
+}
+
+/* Cart icon */
+.btn--cart svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--duration-base) var(--ease-bounce);
+}
+
+.btn--cart:hover svg {
+  transform: translateX(3px) translateZ(0);
+}
+
+/* ── SIZES ─────────────────────────────────────────────────── */
+.btn--sm {
+  padding: 0.6rem 1.4rem;
+  font-size: var(--text-xs);
+}
+
+.btn--lg {
+  padding: 1.1rem 2.8rem;
+  font-size: var(--text-base);
+}
